@@ -1,0 +1,74 @@
+/* =========================================
+   reports.css - تصميم صفحة التقارير بس
+   (باقي التصميم متاخد من dashboard.css و products.css)
+   ========================================= */
+
+/* ===== شريط نسبة القسم من القيمة الكلية ===== */
+.share-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-bar {
+  flex: 1;
+  height: 6px;
+  background: #23233a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.share-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--lime));
+  border-radius: 10px;
+}
+
+.share-text {
+  font-size: 0.75rem;
+  color: var(--muted);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ===== صف الإجمالي في آخر جدول الأقسام ===== */
+.total-row td {
+  font-weight: 700;
+  border-top: 2px solid var(--border);
+}
+
+/* الكمية المقترحة لإعادة الطلب */
+.reorder-qty {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+/* ===== الطباعة ===== */
+@media print {
+  /* نخفي الـ Sidebar والأزرار */
+  .app-sidebar,
+  .app-topbar,
+  .sidebar-overlay,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  /* نخلي المتصفح يطبع الألوان زي ما هي */
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* نمنع الكارت من إنه يتقسم بين صفحتين */
+  .sf-card {
+    break-inside: avoid;
+  }
+}
+/* عرض أدنى لعمود النسبة */
+.share-col {
+  min-width: 110px;
+}

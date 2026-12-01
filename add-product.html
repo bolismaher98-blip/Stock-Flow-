@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Flow | Add Product</title>
+
+  <link href="css/bootstrap.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/add-product.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body data-page="add-product"
+      data-title="Add Product"
+      data-subtitle="Fill in the details to add a new product to your inventory.">
+
+  <aside id="sidebar-root"></aside>
+
+  <div class="app-main">
+    <header id="topbar-root"></header>
+
+    <main class="app-content">
+      <div class="row g-3">
+
+        <!-- ====== الفورم ====== -->
+        <div class="col-xl-8">
+          <div class="sf-card">
+            <div class="card-head">
+              <h5 class="card-title-text" id="formTitle">Product Information</h5>
+            </div>
+
+            <!-- رسايل النجاح أو الخطأ بتظهر هنا -->
+            <div id="formAlert"></div>
+
+            <!-- novalidate: بنقفل رسايل المتصفح الافتراضية ونعمل رسايلنا بالـ JS -->
+            <form id="productForm" novalidate>
+              <div class="row g-3">
+
+                <div class="col-md-6">
+                  <label for="f-name" class="form-label">Product Name <span class="req">*</span></label>
+                  <input type="text" id="f-name" class="form-control sf-input" placeholder="e.g. Wireless Mouse" maxlength="60">
+                  <div class="invalid-feedback" id="err-name"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="f-id" class="form-label">Product ID <span class="req">*</span></label>
+                  <input type="text" id="f-id" class="form-control sf-input" placeholder="e.g. P-1013" maxlength="20">
+                  <div class="invalid-feedback" id="err-id"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="f-sku" class="form-label">SKU <span class="req">*</span></label>
+                  <input type="text" id="f-sku" class="form-control sf-input" placeholder="e.g. WM-013" maxlength="20">
+                  <div class="invalid-feedback" id="err-sku"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="f-category" class="form-label">Category <span class="req">*</span></label>
+                  <!-- input + datalist: تختار قسم موجود أو تكتب قسم جديد -->
+                  <input type="text" id="f-category" class="form-control sf-input" list="categoryList"
+                         placeholder="Choose or type a category" maxlength="30">
+                  <datalist id="categoryList"></datalist>
+                  <div class="invalid-feedback" id="err-category"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="f-price" class="form-label">Price <span class="req">*</span></label>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text sf-addon">$</span>
+                    <input type="number" id="f-price" class="form-control sf-input" placeholder="0.00" min="0" step="0.01">
+                    <div class="invalid-feedback" id="err-price"></div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="f-quantity" class="form-label">Quantity <span class="req">*</span></label>
+                  <input type="number" id="f-quantity" class="form-control sf-input" placeholder="0" min="0" step="1">
+                  <div class="invalid-feedback" id="err-quantity"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="f-minStock" class="form-label">Minimum Stock <span class="req">*</span></label>
+                  <input type="number" id="f-minStock" class="form-control sf-input" placeholder="0" min="0" step="1">
+                  <div class="invalid-feedback" id="err-minStock"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="f-maxStock" class="form-label">Maximum Stock <span class="req">*</span></label>
+                  <input type="number" id="f-maxStock" class="form-control sf-input" placeholder="0" min="1" step="1">
+                  <div class="invalid-feedback" id="err-maxStock"></div>
+                </div>
+
+              </div>
+
+              <div class="d-flex gap-2 justify-content-end mt-4">
+                <a href="products.html" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-lime" id="submitBtn">
+                  <i class="bi bi-plus-lg"></i> <span id="submitText">Add Product</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ====== نصايح ====== -->
+        <div class="col-xl-4">
+          <div class="sf-card h-100">
+            <div class="card-head">
+              <h5 class="card-title-text">Quick Tips</h5>
+            </div>
+            <ul class="tips-list">
+              <li><i class="bi bi-hash"></i> Product ID and SKU must be unique.</li>
+              <li><i class="bi bi-exclamation-triangle"></i> When quantity is at or below <strong>Minimum Stock</strong>, the product shows as Low Stock.</li>
+              <li><i class="bi bi-arrow-up-circle"></i> Quantity can't be more than <strong>Maximum Stock</strong>.</li>
+              <li><i class="bi bi-arrow-left-right"></i> Any quantity you add or change is recorded in Transactions automatically.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/bootstrap.bundle.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/add-product.js"></script>
+</body>
+</html>

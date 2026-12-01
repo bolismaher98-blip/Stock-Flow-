@@ -1,0 +1,154 @@
+<!doctype html>
+<!-- data-bs-theme="dark" بيفعّل الوضع الدارك الجاهز في Bootstrap 5.3 -->
+<html lang="en" dir="ltr" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Flow | Dashboard</title>
+
+    <!-- Bootstrap CSS (ملفك المحلي) -->
+    <link href="css/bootstrap.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- ملفاتنا: الترتيب مهم! responsive لازم يبقى آخر واحد -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <!-- data-page: عشان الـ Sidebar يعرف الصفحة الحالية -->
+  <!-- data-title و data-subtitle: بيظهروا في الـ Topbar -->
+  <body
+    data-page="index"
+    data-title="Dashboard"
+    data-subtitle="Here's what's happening with your inventory today."
+  >
+    <!-- main.js هيرسم الـ Sidebar هنا -->
+    <aside id="sidebar-root"></aside>
+
+    <div class="app-main">
+      <!-- main.js هيرسم الـ Topbar هنا -->
+      <header id="topbar-root"></header>
+
+      <main class="app-content">
+        <!-- ====== كروت الإحصائيات ====== -->
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6 col-xl-3">
+            <div class="sf-card stat-card">
+              <div class="stat-icon icon-purple">
+                <i class="bi bi-boxes"></i>
+              </div>
+              <div>
+                <div class="stat-label">Total Products</div>
+                <div class="stat-value" id="statProducts">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="sf-card stat-card">
+              <div class="stat-icon icon-lime"><i class="bi bi-stack"></i></div>
+              <div>
+                <div class="stat-label">Total Stock Quantity</div>
+                <div class="stat-value" id="statQuantity">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="sf-card stat-card">
+              <div class="stat-icon icon-red">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+              </div>
+              <div>
+                <div class="stat-label">Low Stock Products</div>
+                <div class="stat-value" id="statLow">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="sf-card stat-card">
+              <div class="stat-icon icon-blue">
+                <i class="bi bi-currency-dollar"></i>
+              </div>
+              <div>
+                <div class="stat-label">Total Inventory Value</div>
+                <div class="stat-value" id="statValue">$0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== الشارتس ====== -->
+        <div class="row g-3 mb-3">
+          <div class="col-xl-8">
+            <div class="sf-card h-100">
+              <div class="card-head">
+                <h5 class="card-title-text">Stock Analytics</h5>
+                <span class="card-hint">Last 7 days</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="movementChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="sf-card h-100">
+              <div class="card-head">
+                <h5 class="card-title-text">Stock by Category</h5>
+              </div>
+              <div class="chart-box">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== آخر العمليات + المنتجات الناقصة ====== -->
+        <div class="row g-3">
+          <div class="col-xl-8">
+            <div class="sf-card h-100">
+              <div class="card-head">
+                <h5 class="card-title-text">Recent Transactions</h5>
+                <a href="transactions.html" class="card-link">View All</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table sf-table align-middle">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Type</th>
+                      <th>Qty</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <!-- dashboard.js هيملّا الصفوف هنا -->
+                  <tbody id="recentTransactions"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="sf-card h-100">
+              <div class="card-head">
+                <h5 class="card-title-text">Low Stock Alert</h5>
+                <a href="products.html" class="card-link">View All</a>
+              </div>
+              <!-- dashboard.js هيملّا القائمة هنا -->
+              <div id="lowStockList"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- الترتيب مهم: Bootstrap ثم Chart.js ثم main.js ثم dashboard.js -->
+    <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/chart.umd.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

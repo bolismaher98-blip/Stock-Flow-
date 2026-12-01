@@ -1,0 +1,30 @@
+    
+
+/* السطر الصغير تحت اختيار المنتج: بيوضح الكمية الحالية */
+.stock-hint {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stock-hint strong {
+  color: var(--lime);
+}
+
+/* رسالة الخطأ العامة جوه النافذة */
+#txForm .alert {
+  border-radius: 12px;
+}
+
+/* الملاحظة في الجدول */
+.note-text {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* وقت العملية تحت التاريخ */
+.time-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}

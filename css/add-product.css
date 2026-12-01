@@ -1,0 +1,40 @@
+
+
+/* علامة الـ $ جنب خانة السعر */
+.sf-addon {
+  background: #0f0f16;
+  border: 1px solid var(--border);
+  color: var(--lime);
+  font-weight: 600;
+}
+
+/* ===== قايمة النصايح ===== */
+.tips-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tips-list li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: #c9c9d9;
+  font-size: 0.9rem;
+}
+
+.tips-list li:last-child {
+  border-bottom: none;
+}
+
+.tips-list i {
+  color: var(--purple);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* رسالة النجاح/الخطأ فوق الفورم */
+#formAlert .alert {
+  border-radius: 12px;
+}

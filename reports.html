@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Flow | Reports</title>
+
+  <link href="css/bootstrap.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- بنعيد استخدام: dashboard.css (الكروت والشارتس) و products.css (البادجات والجداول) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/reports.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body data-page="reports"
+      data-title="Reports"
+      data-subtitle="Inventory statistics, summaries and low stock analysis.">
+
+  <aside id="sidebar-root"></aside>
+
+  <div class="app-main">
+    <header id="topbar-root"></header>
+
+    <main class="app-content">
+
+      <!-- زرار الطباعة -->
+      <div class="d-flex justify-content-end mb-3 no-print">
+        <button id="printBtn" class="btn btn-outline-secondary">
+          <i class="bi bi-printer"></i> Print Report
+        </button>
+      </div>
+
+      <!-- ====== Inventory Statistics ====== -->
+      <div class="row g-3 mb-3">
+        <div class="col-sm-6 col-xl-4">
+          <div class="sf-card stat-card">
+            <div class="stat-icon icon-purple"><i class="bi bi-boxes"></i></div>
+            <div>
+              <div class="stat-label">Total Products</div>
+              <div class="stat-value" id="rProducts">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-4">
+          <div class="sf-card stat-card">
+            <div class="stat-icon icon-lime"><i class="bi bi-stack"></i></div>
+            <div>
+              <div class="stat-label">Total Units in Stock</div>
+              <div class="stat-value" id="rUnits">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-4">
+          <div class="sf-card stat-card">
+            <div class="stat-icon icon-blue"><i class="bi bi-currency-dollar"></i></div>
+            <div>
+              <div class="stat-label">Inventory Value</div>
+              <div class="stat-value" id="rValue">$0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-4">
+          <div class="sf-card stat-card">
+            <div class="stat-icon icon-purple"><i class="bi bi-tag"></i></div>
+            <div>
+              <div class="stat-label">Average Price</div>
+              <div class="stat-value" id="rAvg">$0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-4">
+          <div class="sf-card stat-card">
+            <div class="stat-icon icon-red"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <div>
+              <div class="stat-label">Low Stock Items</div>
+              <div class="stat-value" id="rLow">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-4">
+          <div class="sf-card stat-card">
+            <div class="stat-icon icon-red"><i class="bi bi-x-octagon-fill"></i></div>
+            <div>
+              <div class="stat-label">Out of Stock</div>
+              <div class="stat-value" id="rOut">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== الشارتس (الصف الأول) ====== -->
+      <div class="row g-3 mb-3">
+        <div class="col-xl-8">
+          <div class="sf-card h-100">
+            <div class="card-head">
+              <h5 class="card-title-text">Inventory Value by Category</h5>
+            </div>
+            <div class="chart-box"><canvas id="valueChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="sf-card h-100">
+            <div class="card-head">
+              <h5 class="card-title-text">Stock Status</h5>
+            </div>
+            <div class="chart-box"><canvas id="statusChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== الصف التاني: أعلى منتجات + ملخص الأقسام ====== -->
+      <div class="row g-3 mb-3">
+        <div class="col-xl-6">
+          <div class="sf-card h-100">
+            <div class="card-head">
+              <h5 class="card-title-text">Top 5 Products by Stock Value</h5>
+            </div>
+            <div class="chart-box"><canvas id="topChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="sf-card h-100">
+            <div class="card-head">
+              <h5 class="card-title-text">Products Overview</h5>
+              <span class="card-hint">By category</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table sf-table align-middle">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Products</th>
+                    <th>Units</th>
+                    <th>Value</th>
+                    <th style="min-width:110px">Share</th>
+                  </tr>
+                </thead>
+                <tbody id="categoryTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== Low Stock Report ====== -->
+      <div class="sf-card mb-3">
+        <div class="card-head">
+          <div>
+            <h5 class="card-title-text">Low Stock Report</h5>
+            <span class="card-hint" id="lowCount">0 products need restocking</span>
+          </div>
+          <a href="transactions.html" class="card-link no-print">Record a delivery</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table sf-table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Current</th>
+                <th>Min</th>
+                <th>Max</th>
+                <th>Suggested Reorder</th>
+                <th>Status</th>
+                <th class="no-print">Restock</th>
+              </tr>
+            </thead>
+            <tbody id="lowStockTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====== Restock Queue (FIFO) ====== -->
+      <div class="sf-card">
+        <div class="card-head">
+          <div>
+            <h5 class="card-title-text">Restock Queue</h5>
+            <span class="card-hint" id="restockCount">0 pending requests</span>
+          </div>
+          <button id="processRestockBtn" class="btn btn-lime no-print" disabled>
+            <i class="bi bi-skip-forward-fill"></i> Process Next Request
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table sf-table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Position</th>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Requested</th>
+              </tr>
+            </thead>
+            <tbody id="restockTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/bootstrap.bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

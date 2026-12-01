@@ -1,0 +1,114 @@
+/* =========================================
+   products.css - تصميم صفحة المنتجات بس
+   ========================================= */
+
+/* ===== خانة البحث مع الأيقونة ===== */
+.search-wrap {
+  position: relative;
+}
+
+.search-wrap i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+/* مسافة من الشمال عشان الكلام ما يركبش على الأيقونة */
+.search-wrap .sf-input {
+  padding-left: 40px;
+}
+
+/* ===== محتوى الجدول ===== */
+.cell-sub {
+  color: var(--muted);
+}
+
+.category-pill {
+  background: rgba(139, 92, 246, 0.15);
+  color: #c4b5fd;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* حالات المخزون */
+.badge-ok    { background: rgba(163, 230, 53, 0.15);  color: var(--lime); }
+.badge-low   { background: rgba(251, 191, 36, 0.15);  color: #fbbf24; }
+.badge-empty { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+
+/* ===== أزرار الإجراءات (عرض / تعديل / حذف) ===== */
+.action-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: #c9c9d9;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: var(--purple);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* زرار الحذف بيتحول للأحمر */
+.action-danger:hover {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ===== نافذة التفاصيل ===== */
+.detail-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.detail-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  font-weight: 600;
+}
+
+/* شريط مستوى المخزون */
+.stock-bar {
+  height: 8px;
+  background: #23233a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.stock-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--lime));
+  border-radius: 10px;
+}
+
+/* ===== نافذة الحذف ===== */
+.delete-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+

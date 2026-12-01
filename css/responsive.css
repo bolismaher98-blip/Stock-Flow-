@@ -1,0 +1,81 @@
+/* =========================================
+   responsive.css - التجاوب مع الشاشات الصغيرة
+   لازم يتحمّل آخر ملف CSS عشان يغلب على اللي قبله
+   ========================================= */
+
+/* ===== تابلت وموبايل (أقل من 992px) ===== */
+@media (max-width: 991.98px) {
+  /* الـ Sidebar يستخبى برا الشاشة */
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+
+  /* وييجي لما نضغط على الزرار (class اسمه open) */
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  /* نظهر زرار القايمة */
+  .sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+}
+
+/* ===== موبايل صغير (أقل من 576px) ===== */
+@media (max-width: 575.98px) {
+  .app-content {
+    padding: 16px;
+  }
+
+  .app-topbar {
+    padding: 12px 16px;
+  }
+
+  .topbar-subtitle {
+    display: none;
+  }
+
+  .topbar-add-btn span {
+    display: none;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .chart-box {
+    height: 240px;
+  }
+}
+/* ===== تحسينات إضافية للموبايل ===== */
+@media (max-width: 767.98px) {
+  /* عنوان الكارت والزرار (زي New Transaction) ينزلوا تحت بعض لو ضاق المكان */
+  .card-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* الجداول: بدل ما الكلام يتكسر لسطور كتير، الجدول كله يسكرول أفقي */
+  .sf-table th,
+  .sf-table td {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .topbar-title {
+    font-size: 1.15rem;
+  }
+
+  .sf-card {
+    padding: 16px;
+  }
+}

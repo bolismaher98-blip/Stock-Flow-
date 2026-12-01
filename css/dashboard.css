@@ -1,0 +1,90 @@
+/* =========================================
+   dashboard.css - تصميم صفحة الداشبورد بس
+   ========================================= */
+
+/* ===== كروت الإحصائيات ===== */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.15);
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* ألوان الأيقونات */
+.icon-purple { background: rgba(139, 92, 246, 0.15); color: var(--purple); }
+.icon-lime   { background: rgba(163, 230, 53, 0.15); color: var(--lime); }
+.icon-red    { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+.icon-blue   { background: rgba(96, 165, 250, 0.15); color: #60a5fa; }
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ===== الشارتس ===== */
+/* لازم نحدد ارتفاع للـ div اللي جوه الـ canvas */
+.chart-box {
+  position: relative;
+  height: 300px;
+}
+
+/* ===== قائمة المنتجات الناقصة ===== */
+.low-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.low-item:last-child {
+  border-bottom: none;
+}
+
+.low-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.low-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.low-qty {
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.low-progress {
+  height: 6px;
+  background: #23233a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.low-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--danger), #fb923c);
+  border-radius: 10px;
+}
