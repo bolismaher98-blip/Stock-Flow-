@@ -104,7 +104,10 @@ bool readProduct(const crow::json::rvalue& b, Product& p, std::string& err) {
 /* ---------- السيرفر ---------- */
 
 int main() {
-    Database db("stockflow.db");
+    
+    const char* dbPathEnv = std::getenv("DB_PATH");
+    Database db(dbPathEnv ? dbPathEnv : "stockflow.db");
+    
     db.seedIfEmpty();
 
     InventoryManager manager(db);   // فيه الـ Linked List والـ Stack والـ Queue
